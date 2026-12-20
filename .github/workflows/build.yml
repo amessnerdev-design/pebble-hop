@@ -33,7 +33,7 @@ jobs:
           APP=Payload/PebbleHop.app
           test -x "$APP/PebbleHop"
           test "$(/usr/libexec/PlistBuddy -c 'Print MinimumOSVersion' "$APP/Info.plist")" = 17.0
-          lipo -verify_arch arm64 "$APP/PebbleHop"
+          lipo "$APP/PebbleHop" -verify_arch arm64
           zip -qr ../PebbleHop.ipa Payload
       - name: Exercise the app on an iPhone simulator
         working-directory: pebble-hop
